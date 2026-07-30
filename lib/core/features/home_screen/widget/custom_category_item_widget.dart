@@ -3,12 +3,13 @@ import 'package:news_app/core/styles/app_test_styles.dart';
 
 class CustomCategoryItemWidget extends StatelessWidget {
   final String title;
-  const CustomCategoryItemWidget({super.key, required this.title});
+  final Function() onTap;
+  const CustomCategoryItemWidget({super.key, required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
         alignment: Alignment.center,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/features/home_screen/article_details_screen.dart';
+import 'package:news_app/core/features/home_screen/cubit/home_cubit.dart';
 import 'package:news_app/core/features/home_screen/home_screen.dart';
 import 'package:news_app/core/features/model/top_healines_model.dart';
 import 'package:news_app/core/features/search_result_screen/search_result_screen.dart';
@@ -13,7 +15,10 @@ class RouterGenerationsConfig {
       GoRoute(
         path: AppRoutes.homeScreen,
         name: AppRoutes.homeScreen,
-        builder: (context, state) => HomeScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => HomeCubit(),
+          child: HomeScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.searchScreen,

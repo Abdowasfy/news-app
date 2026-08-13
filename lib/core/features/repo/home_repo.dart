@@ -5,7 +5,7 @@ import 'package:news_app/core/features/model/top_healines_model.dart';
 import 'package:news_app/core/networking/api_endpoints.dart';
 import 'package:news_app/core/networking/api_helper.dart';
 
-class HomeScreenServices {
+class HomeRepo {
   getTopHeadlineArticle() async {
     try {
       final response = await DioHelper.getRequest(

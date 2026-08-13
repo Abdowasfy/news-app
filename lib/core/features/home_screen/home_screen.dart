@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/constants/constants.dart';
+import 'package:news_app/core/features/home_screen/cubit/home_cubit.dart';
+import 'package:news_app/core/features/home_screen/cubit/home_states.dart';
 import 'package:news_app/core/features/home_screen/widget/artical_card_widget.dart';
 import 'package:news_app/core/features/home_screen/widget/custom_category_item_widget.dart';
 import 'package:news_app/core/features/home_screen/widget/custom_textfield_search.dart';
 import 'package:news_app/core/features/home_screen/widget/top_headline_item_widget.dart';
 import 'package:news_app/core/features/model/top_healines_model.dart';
-import 'package:news_app/core/features/services/home_screen_services.dart';
-import 'package:news_app/core/networking/api_endpoints.dart';
-import 'package:news_app/core/networking/api_helper.dart';
 import 'package:news_app/core/routing/app_routes.dart';
 import 'package:news_app/core/styles/app_test_styles.dart';
 
@@ -26,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<HomeCubit>().getTopHeadlines();
   }
 
   @override
@@ -51,23 +52,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: FutureBuilder(
-        future: HomeScreenServices().getTopHeadlineArticle(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+      body: BlocBuilder<HomeCubit,HomeStates>(builder: (context,state){
+        if(state is LoadingTopHeadlinesState){
+          return Center(
               child: CircularProgressIndicator(color: Colors.black),
             );
-          }
-          if (snapshot.hasError) {
-            return Center(child: Text(snapshot.error.toString()));
-          }
-          if (snapshot.hasData) {
-            ArticlesModel topHeadLinesModel = snapshot.data as ArticlesModel;
-            if (topHeadLinesModel.totalResults == 0) {
-              return Center(child: Text("no results".tr()));
-            }
-            return Column(
+        }
+        else if(state is ErrorTopHeadlinesState){
+          return Center(child: Text(state.error.toString()));
+        }
+        else if(state is SuccessTopHeadlinesState){
+          ArticlesModel topHeadLinesModel = state.topHeadlines;
+          return Column(
               children: [
                 Gap(16),
                 Padding(
@@ -135,6 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
+                  
                 ),
                 Gap(15),
                 Expanded(
@@ -151,10 +148,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             );
-          }
-          return Center(child: Text("something went wrong"));
-        },
-      ),
+            
+        }
+        else {
+          return Container(
+            child: Center(
+              child: Text("something went wrong"),
+            ),
+          );
+        }
+      }),
+
+
+      
     );
   }
 }

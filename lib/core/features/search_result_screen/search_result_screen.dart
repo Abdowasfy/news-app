@@ -9,7 +9,7 @@ import 'package:news_app/core/features/home_screen/widget/custom_category_item_w
 import 'package:news_app/core/features/home_screen/widget/top_headline_item_widget.dart';
 import 'package:news_app/core/features/model/top_healines_model.dart';
 import 'package:news_app/core/features/search_result_screen/services/search_result_services.dart';
-import 'package:news_app/core/features/services/home_screen_services.dart';
+import 'package:news_app/core/features/repo/home_repo.dart';
 import 'package:news_app/core/routing/app_routes.dart';
 import 'package:news_app/core/styles/app_test_styles.dart';
 

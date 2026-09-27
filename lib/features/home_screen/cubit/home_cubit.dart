@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/core/features/home_screen/cubit/home_states.dart';
-import 'package:news_app/core/features/repo/home_repo.dart';
+import 'package:news_app/features/home_screen/cubit/home_states.dart';
+import 'package:news_app/features/repo/home_repo.dart';
 
 class HomeCubit extends Cubit<HomeStates> {
   HomeCubit() : super(HomeInitialState());

@@ -2,15 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:news_app/core/constants/constants.dart';
-import 'package:news_app/core/features/home_screen/widget/artical_card_widget.dart';
-import 'package:news_app/core/features/home_screen/widget/custom_category_item_widget.dart';
-import 'package:news_app/core/features/home_screen/widget/top_headline_item_widget.dart';
-import 'package:news_app/core/features/model/top_healines_model.dart';
-import 'package:news_app/core/features/search_result_screen/services/search_result_services.dart';
-import 'package:news_app/core/features/repo/home_repo.dart';
-import 'package:news_app/core/routing/app_routes.dart';
+import 'package:news_app/features/home_screen/widget/artical_card_widget.dart';
+import 'package:news_app/features/model/top_healines_model.dart';
+import 'package:news_app/features/search_result_screen/services/search_result_services.dart';
 import 'package:news_app/core/styles/app_test_styles.dart';
 
 class SearchResultScreen extends StatelessWidget {

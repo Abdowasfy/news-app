@@ -1,4 +1,4 @@
-import 'package:news_app/core/features/model/top_healines_model.dart';
+import 'package:news_app/features/model/top_healines_model.dart';
 
 abstract class HomeStates  {}
 

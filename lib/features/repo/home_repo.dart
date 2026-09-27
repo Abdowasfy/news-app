@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:news_app/core/constants/constants.dart';
-import 'package:news_app/core/features/model/top_healines_model.dart';
+import 'package:news_app/features/model/top_healines_model.dart';
 import 'package:news_app/core/networking/api_endpoints.dart';
 import 'package:news_app/core/networking/api_helper.dart';
 

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:news_app/core/features/widgets/custom_text_field.dart';
+import 'package:news_app/features/widgets/custom_text_field.dart';
 import 'package:news_app/core/routing/app_routes.dart';
 
 class CustomTextfieldSearch extends StatefulWidget {

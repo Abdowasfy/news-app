@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_app/core/features/model/top_healines_model.dart';
+import 'package:news_app/features/model/top_healines_model.dart';
 
 class ArticleDetailsScreen extends StatelessWidget {
   final Article article;

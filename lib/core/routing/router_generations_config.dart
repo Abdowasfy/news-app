@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:news_app/core/features/home_screen/article_details_screen.dart';
-import 'package:news_app/core/features/home_screen/cubit/home_cubit.dart';
-import 'package:news_app/core/features/home_screen/home_screen.dart';
-import 'package:news_app/core/features/model/top_healines_model.dart';
-import 'package:news_app/core/features/search_result_screen/search_result_screen.dart';
+import 'package:news_app/features/home_screen/article_details_screen.dart';
+import 'package:news_app/features/home_screen/cubit/home_cubit.dart';
+import 'package:news_app/features/home_screen/home_screen.dart';
+import 'package:news_app/features/model/top_healines_model.dart';
+import 'package:news_app/features/search_result_screen/search_result_screen.dart';
 import 'package:news_app/core/routing/app_routes.dart';
 
 class RouterGenerationsConfig {
